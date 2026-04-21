@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -254,129 +254,129 @@
 <body>
   <div class="wrap">
     <h1>Leasing KM Tracker</h1>
-    <div class="sub">Рахує, чи ти зараз у плюсі чи в мінусі по лізингових кілометрах, зберігає параметри авто локально та показує прогноз до кінця договору.</div>
+    <div class="sub">Tracks whether you are ahead of or behind your lease mileage plan, stores vehicle details locally, and forecasts usage through the end of the contract.</div>
 
     <div class="vehicle-banner">
       <div>
-        <div class="eyebrow">Автомобіль</div>
-        <div class="name" id="vehicleTitle">Машина не вказана</div>
+        <div class="eyebrow">Vehicle</div>
+        <div class="name" id="vehicleTitle">No vehicle selected</div>
       </div>
-      <div class="meta" id="vehicleMeta">Налаштуй авто, ліміт та строк договору.</div>
+      <div class="meta" id="vehicleMeta">Set up the vehicle, mileage allowance, and contract term.</div>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h2>Вхідні дані</h2>
+        <h2>Inputs</h2>
         <div class="form-grid">
           <div class="full">
-            <label for="carName">Назва авто / нотатка</label>
-            <input id="carName" type="text" placeholder="Наприклад: Audi A5 Avant" />
+            <label for="carName">Vehicle name / note</label>
+            <input id="carName" type="text" placeholder="For example: Audi A5 Avant" />
           </div>
           <div>
-            <label for="startDate">Дата початку лізингу</label>
+            <label for="startDate">Lease start date</label>
             <input id="startDate" type="date" />
           </div>
           <div>
-            <label for="asOfDate">Станом на дату</label>
+            <label for="asOfDate">As of date</label>
             <input id="asOfDate" type="date" />
           </div>
           <div>
-            <label for="leaseTerm">Тривалість договору</label>
+            <label for="leaseTerm">Contract term</label>
             <select id="leaseTerm">
-              <option value="6">6 місяців</option>
-              <option value="12">1 рік</option>
-              <option value="24">2 роки</option>
-              <option value="36">3 роки</option>
+              <option value="6">6 months</option>
+              <option value="12">1 year</option>
+              <option value="24">2 years</option>
+              <option value="36">3 years</option>
             </select>
           </div>
           <div>
-            <label for="annualKmPlan">Пакет км на рік</label>
+            <label for="annualKmPlan">Annual mileage package</label>
             <select id="annualKmPlan">
-              <option value="5000">5 000 км</option>
-              <option value="10000">10 000 км</option>
-              <option value="12500">12 500 км</option>
-              <option value="15000" selected>15 000 км</option>
-              <option value="17500">17 500 км</option>
+              <option value="5000">5,000 km</option>
+              <option value="10000">10,000 km</option>
+              <option value="12500">12,500 km</option>
+              <option value="15000" selected>15,000 km</option>
+              <option value="17500">17,500 km</option>
             </select>
           </div>
           <div class="full">
             <div class="check-row">
               <input id="bufferKm" type="checkbox" />
-              <label for="bufferKm">Додати буфер +2 500 км до договору</label>
+              <label for="bufferKm">Add a +2,500 km buffer to the contract</label>
             </div>
           </div>
           <div>
-            <label for="endDate">Дата завершення лізингу</label>
+            <label for="endDate">Lease end date</label>
             <input id="endDate" type="date" readonly />
           </div>
           <div>
-            <label for="totalKm">Загальний ліміт км за весь договір</label>
+            <label for="totalKm">Total contract mileage limit</label>
             <input id="totalKm" type="number" min="0" step="1" readonly />
           </div>
           <div>
-            <label for="startOdo">Пробіг авто на старті договору</label>
-            <input id="startOdo" type="number" min="0" step="1" placeholder="наприклад 12500" />
+            <label for="startOdo">Odometer at contract start</label>
+            <input id="startOdo" type="number" min="0" step="1" placeholder="for example 12500" />
           </div>
           <div>
-            <label for="currentOdo">Поточний пробіг</label>
-            <input id="currentOdo" type="number" min="0" step="1" placeholder="з myAudi" />
+            <label for="currentOdo">Current odometer</label>
+            <input id="currentOdo" type="number" min="0" step="1" placeholder="from myAudi" />
           </div>
         </div>
 
         <div class="actions">
-          <button id="calcBtn">Розрахувати</button>
-          <button class="secondary" id="saveBtn">Зберегти поточний запис</button>
-          <button class="ghost" id="demoBtn">Заповнити приклад</button>
-          <button class="ghost" id="resetBtn">Очистити все</button>
-          <button class="ghost" id="exportBtn">Експорт JSON</button>
-          <button class="ghost" id="importBtn">Імпорт JSON</button>
+          <button id="calcBtn">Calculate</button>
+          <button class="secondary" id="saveBtn">Save current entry</button>
+          <button class="ghost" id="demoBtn">Load example</button>
+          <button class="ghost" id="resetBtn">Clear all</button>
+          <button class="ghost" id="exportBtn">Export JSON</button>
+          <button class="ghost" id="importBtn">Import JSON</button>
           <input id="importFile" type="file" accept="application/json" style="display:none" />
         </div>
 
         <div class="note">
-          Дані авто, налаштування договору та історія записів зберігаються локально у браузері й не губляться після закриття сторінки. Ліміт км рахується автоматично від обраного строку, річного пакета та опційного буфера.
+          Vehicle details, contract settings, and saved history are stored locally in the browser so they stay available after the page is closed. The total mileage limit is calculated automatically from the selected term, yearly package, and optional buffer.
         </div>
       </div>
 
       <div class="card">
-        <h2>Результат</h2>
+        <h2>Results</h2>
         <div class="hero">
-          <div class="small">Поточний статус</div>
+          <div class="small">Current status</div>
           <div class="big" id="statusText">—</div>
-          <div class="small" id="statusHint">Введи дані та натисни «Розрахувати»</div>
+          <div class="small" id="statusHint">Enter your data and press “Calculate”</div>
         </div>
 
         <div class="progress-wrap">
           <div class="progress-bar" id="progressBar"></div>
         </div>
         <div class="row">
-          <span>Використання ліміту договору</span>
+          <span>Contract mileage usage</span>
           <span id="progressLabel">0%</span>
         </div>
 
         <div class="stats">
           <div class="stat">
-            <div class="label">Дозволено на сьогодні</div>
+            <div class="label">Allowed by today</div>
             <div class="value" id="allowedToDate">—</div>
           </div>
           <div class="stat">
-            <div class="label">Фактично використано</div>
+            <div class="label">Actually used</div>
             <div class="value" id="actualUsed">—</div>
           </div>
           <div class="stat">
-            <div class="label">Баланс</div>
+            <div class="label">Balance</div>
             <div class="value" id="balance">—</div>
           </div>
           <div class="stat">
-            <div class="label">Прогноз на кінець</div>
+            <div class="label">Forecast at end</div>
             <div class="value" id="forecast">—</div>
           </div>
           <div class="stat">
-            <div class="label">Середній пробіг / день</div>
+            <div class="label">Average mileage / day</div>
             <div class="value" id="avgPerDay">—</div>
           </div>
           <div class="stat">
-            <div class="label">Залишок до ліміту</div>
+            <div class="label">Remaining to limit</div>
             <div class="value" id="remainingKm">—</div>
           </div>
         </div>
@@ -384,9 +384,9 @@
     </div>
 
     <div class="card" style="margin-top:20px;">
-      <h2>Історія записів</h2>
+      <h2>History</h2>
       <div id="historyWrap"></div>
-      <div class="note">У таблиці видно дату запису, поточний пробіг і різницю до плану на цю дату. Це допомагає відстежувати темп використання кілометрів по машині.</div>
+      <div class="note">The table shows the saved date, odometer reading, and the difference from plan on that day so you can track the pace of mileage usage over time.</div>
     </div>
   </div>
 
@@ -409,11 +409,11 @@
 
   function $(id) { return document.getElementById(id); }
   function num(v) { return Number(v); }
-  function km(v) { return isFinite(v) ? `${Math.round(v).toLocaleString("uk-UA")} км` : "—"; }
+  function km(v) { return isFinite(v) ? `${Math.round(v).toLocaleString("en-US")} km` : "—"; }
   function signedKm(v) {
     if (!isFinite(v)) return "—";
     const sign = v > 0 ? "+" : "";
-    return `${sign}${Math.round(v).toLocaleString("uk-UA")} км`;
+    return `${sign}${Math.round(v).toLocaleString("en-US")} km`;
   }
   function daysBetween(a, b) {
     const ms = 24 * 60 * 60 * 1000;
@@ -423,7 +423,7 @@
   function formatDateDisplay(dateString) {
     if (!dateString) return "—";
     const date = new Date(dateString);
-    return isNaN(date) ? dateString : date.toLocaleDateString("uk-UA");
+    return isNaN(date) ? dateString : date.toLocaleDateString("en-GB");
   }
   function addMonths(dateString, months) {
     if (!dateString) return "";
@@ -434,6 +434,8 @@
     return result.toISOString().slice(0, 10);
   }
 
+  // Build the overall contract limit from the selected yearly allowance,
+  // contract length, and the optional buffer toggle.
   function buildTotalKm() {
     const annualKm = num($("annualKmPlan").value);
     const leaseMonths = num($("leaseTerm").value);
@@ -443,11 +445,15 @@
     return calculated;
   }
 
+  // The lease end date is derived from the chosen term so the contract setup
+  // stays internally consistent.
   function syncEndDateFromTerm() {
     if (!$("startDate").value) return;
     $("endDate").value = addMonths($("startDate").value, $("leaseTerm").value);
   }
 
+  // Persist both the latest form inputs and the full saved history together
+  // so the app can restore the last session from one localStorage key.
   function getState() {
     return {
       carName: $("carName").value.trim(),
@@ -503,6 +509,7 @@
     saveState({ ...state, ...getState(), history });
   }
 
+  // Reuse the same math for both the live dashboard and each saved history row.
   function getMetricsFor(dateValue, currentOdoValue) {
     const startDate = new Date($("startDate").value);
     const endDate = new Date($("endDate").value);
@@ -556,7 +563,7 @@
     const history = loadHistory().sort((a, b) => (a.date < b.date ? 1 : -1));
     const wrap = $("historyWrap");
     if (!history.length) {
-      wrap.innerHTML = '<div class="empty">Ще немає збережених записів.</div>';
+      wrap.innerHTML = '<div class="empty">No saved entries yet.</div>';
       return;
     }
 
@@ -564,9 +571,9 @@
       <table>
         <thead>
           <tr>
-            <th>Дата</th>
-            <th>Поточний пробіг</th>
-            <th>Різниця до плану</th>
+            <th>Date</th>
+            <th>Current odometer</th>
+            <th>Difference vs plan</th>
             <th></th>
           </tr>
         </thead>
@@ -581,7 +588,7 @@
                 <td>${formatDateDisplay(row.date)}</td>
                 <td>${km(row.odometer)}</td>
                 <td><span class="${badgeClass}">${difference}</span></td>
-                <td><button class="ghost" onclick="deleteHistory(${idx})">Видалити</button></td>
+                <td><button class="ghost" onclick="deleteHistory(${idx})">Delete</button></td>
               </tr>
             `;
           }).join("")}
@@ -595,16 +602,16 @@
     const annualKm = num($("annualKmPlan").value);
     const leaseMonths = num($("leaseTerm").value);
     const totalKm = num($("totalKm").value);
-    const bufferText = $("bufferKm").checked ? " + буфер 2 500 км" : "";
+    const bufferText = $("bufferKm").checked ? " + 2,500 km buffer" : "";
 
-    $("vehicleTitle").textContent = name || "Машина не вказана";
+    $("vehicleTitle").textContent = name || "No vehicle selected";
     if (!annualKm || !leaseMonths || !totalKm) {
-      $("vehicleMeta").textContent = "Налаштуй авто, ліміт та строк договору.";
+      $("vehicleMeta").textContent = "Set up the vehicle, mileage allowance, and contract term.";
       return;
     }
 
     const leaseLabel = $("leaseTerm").selectedOptions[0].textContent;
-    $("vehicleMeta").textContent = `${annualKm.toLocaleString("uk-UA")} км/рік, строк ${leaseLabel}, загальний ліміт ${km(totalKm)}${bufferText}.`;
+    $("vehicleMeta").textContent = `${annualKm.toLocaleString("en-US")} km/year, term ${leaseLabel}, total allowance ${km(totalKm)}${bufferText}.`;
   }
 
   window.deleteHistory = function(displayIndex) {
@@ -627,7 +634,7 @@
 
     const metrics = getMetricsFor($("asOfDate").value, $("currentOdo").value);
     if (!metrics) {
-      alert("Будь ласка, заповни всі основні поля коректно.");
+      alert("Please complete all required fields with valid values.");
       return;
     }
 
@@ -635,31 +642,31 @@
     $("actualUsed").textContent = km(metrics.actualUsed);
     $("balance").textContent = signedKm(metrics.balance);
     $("forecast").textContent = km(metrics.forecastTotalUsage);
-    $("avgPerDay").textContent = `${metrics.avgPerDay.toFixed(1).replace(".", ",")} км/день`;
+    $("avgPerDay").textContent = `${metrics.avgPerDay.toFixed(1)} km/day`;
     $("remainingKm").textContent = km(metrics.remainingKm);
     $("progressBar").style.width = `${Math.max(0, Math.min(100, metrics.usedPercent))}%`;
-    $("progressLabel").textContent = `${metrics.usedPercent.toFixed(1).replace(".", ",")}%`;
+    $("progressLabel").textContent = `${metrics.usedPercent.toFixed(1)}%`;
 
     const statusText = $("statusText");
     const statusHint = $("statusHint");
     statusText.className = "big";
 
     if (Math.abs(metrics.balance) < 50) {
-      statusText.textContent = "Майже рівно по плану";
+      statusText.textContent = "Almost exactly on plan";
       statusText.classList.add("warn");
-      statusHint.textContent = `Відхилення лише ${Math.abs(Math.round(metrics.balance)).toLocaleString("uk-UA")} км.`;
+      statusHint.textContent = `The difference is only ${Math.abs(Math.round(metrics.balance)).toLocaleString("en-US")} km.`;
     } else if (metrics.balance > 0) {
-      statusText.textContent = `Ти в перевитраті на ${Math.round(metrics.balance).toLocaleString("uk-UA")} км`;
+      statusText.textContent = `You are over plan by ${Math.round(metrics.balance).toLocaleString("en-US")} km`;
       statusText.classList.add("bad");
-      statusHint.textContent = `Якщо темп не зміниться, прогноз на кінець договору: ${km(metrics.forecastTotalUsage)} при ліміті ${km(metrics.totalKm)}.`;
+      statusHint.textContent = `If your pace stays the same, the contract-end forecast is ${km(metrics.forecastTotalUsage)} against a limit of ${km(metrics.totalKm)}.`;
     } else {
-      statusText.textContent = `Ти економиш ${Math.round(Math.abs(metrics.balance)).toLocaleString("uk-UA")} км`;
+      statusText.textContent = `You are under plan by ${Math.round(Math.abs(metrics.balance)).toLocaleString("en-US")} km`;
       statusText.classList.add("good");
-      statusHint.textContent = `За поточного темпу прогноз на кінець договору: ${km(metrics.forecastTotalUsage)} при ліміті ${km(metrics.totalKm)}.`;
+      statusHint.textContent = `At the current pace, the contract-end forecast is ${km(metrics.forecastTotalUsage)} against a limit of ${km(metrics.totalKm)}.`;
     }
 
     if (metrics.remainingDays === 0) {
-      statusHint.textContent += " Договір уже завершився або дата станом на кінець договору.";
+      statusHint.textContent += " The contract has already ended or the selected date is at the end of the contract.";
     }
   }
 
@@ -668,7 +675,7 @@
     const date = $("asOfDate").value;
     const odometer = num($("currentOdo").value);
     if (!date || !isFinite(odometer)) {
-      alert("Щоб зберегти запис, заповни дату і поточний пробіг.");
+      alert("Enter both the date and the current odometer before saving an entry.");
       return;
     }
 
@@ -699,7 +706,7 @@
   }
 
   function resetAll() {
-    if (!confirm("Очистити всі поля та локальну історію?")) return;
+    if (!confirm("Clear all fields and local history?")) return;
     localStorage.removeItem(STORAGE_KEY);
     fields.forEach((f) => $(f).value = DEFAULT_STATE[f] || "");
     $("bufferKm").checked = false;
@@ -708,7 +715,7 @@
     ["allowedToDate", "actualUsed", "balance", "forecast", "avgPerDay", "remainingKm"].forEach((id) => $(id).textContent = "—");
     $("statusText").textContent = "—";
     $("statusText").className = "big";
-    $("statusHint").textContent = "Введи дані та натисни «Розрахувати»";
+    $("statusHint").textContent = "Enter your data and press “Calculate”";
     $("progressBar").style.width = "0%";
     $("progressLabel").textContent = "0%";
     updateVehicleHeader();
@@ -745,7 +752,7 @@
         renderHistory();
         calculate();
       } catch {
-        alert("Не вдалося імпортувати JSON файл.");
+        alert("Could not import the JSON file.");
       }
     };
     reader.readAsText(file);
